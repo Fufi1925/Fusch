@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="27"/);
-  assert.match(manifest,/versionName="2.14"/);
+  assert.match(manifest,/versionCode="28"/);
+  assert.match(manifest,/versionName="2.15"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
@@ -422,15 +422,32 @@ test('Erinnerungen lassen sich in den Einstellungen ausschalten und speichern', 
 });
 
 
-test('Beta-Live-Anzeige ist abschaltbar und standardmäßig aus', () => {
+test('Beta-Live-Anzeige ist abschaltbar und standardmäßig an', () => {
   const {dom,w}=app();
   try {
     const toggle=w.document.querySelector('[data-k="live_update"]');
-    assert.equal(toggle.checked,false);
-    toggle.checked=true;
+    assert.equal(toggle.checked,true);
+    toggle.checked=false;
     toggle.dispatchEvent(new w.Event('change',{bubbles:true}));
-    assert.equal(w.__testSettings().live_update,true);
+    assert.equal(w.__testSettings().live_update,false);
     assert.match(read('app/src/com/spoofgps/app/SpoofService.java'),/android.requestPromotedOngoing/);
     assert.match(read('app/AndroidManifest.xml'),/POST_PROMOTED_NOTIFICATIONS/);
+  } finally {dom.window.close();}
+});
+
+
+test('Erster Onboarding-Schritt reagiert auf einen Klick und erklärt am Ende die Live-Anzeige', () => {
+  const {dom,w,byId}=app();
+  try {
+    byId('onb').classList.add('show');
+    w.onbShow(1);
+    byId('onb_cta').click();
+    assert.equal(byId('onb_s2').classList.contains('on'),true);
+    w.startTour();
+    for(let i=0;i<6;i++) byId('tour-next').click();
+    assert.equal(byId('tour-title').textContent,'System-Live-Anzeige');
+    assert.equal(byId('tour-highlight').style.display,'none');
+    byId('tour-next').click();
+    assert.equal(byId('tour').classList.contains('show'),false);
   } finally {dom.window.close();}
 });

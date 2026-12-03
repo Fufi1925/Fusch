@@ -398,7 +398,7 @@ public class MainActivity extends Activity {
                 Prefs.put(c, "accuracy_m", o.optInt("accuracy_m", 5));
                 Prefs.put(c, "notif_coords", o.optBoolean("notif_coords", true));
                 Prefs.put(c, "notif_timer", o.optBoolean("notif_timer", true));
-                Prefs.put(c, "live_update", o.optBoolean("live_update", false));
+                Prefs.put(c, "live_update", o.optBoolean("live_update", true));
                 boolean reminders = o.optBoolean("reminders", true);
                 boolean previousReminders = Prefs.bool(c, "reminders", true);
                 Prefs.put(c, "reminders", reminders);
@@ -549,7 +549,7 @@ public class MainActivity extends Activity {
                 boolean any = false;
                 for (String p : provs) {
                     try {
-                        if (lmgr.isProviderEnabled(p)) { lmgr.requestSingleUpdate(p, ls[0], getMainLooper()); any = true; }
+                        if (lmgr.isProviderEnabled(p)) { lmgr.requestLocationUpdates(p, 1000L, 0f, ls[0], getMainLooper()); any = true; }
                     } catch (Exception ignored) {}
                 }
                 final boolean anyF = any;
@@ -561,7 +561,7 @@ public class MainActivity extends Activity {
                         try { if (anyF) lmF.removeUpdates(ls[0]); } catch (Exception ignored) {}
                         sendLoc(box[0]);
                     }
-                }, anyF ? 10000L : 300L);
+                }, anyF ? 20000L : 300L);
             } catch (Exception e) {
                 locBusy = false;
                 jsToPage("window.onDeviceLocation && window.onDeviceLocation(null);");

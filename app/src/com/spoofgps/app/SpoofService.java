@@ -72,11 +72,13 @@ public class SpoofService extends Service {
 
     private Notification build() {
         SpoofEngine.StatusState e = SpoofEngine.get().statusState();
-        boolean showCoords = Prefs.bool(this, "notif_coords", true);
+        boolean liveUpdate = Prefs.bool(this, "live_update", true);
+        boolean showCoords = !liveUpdate && Prefs.bool(this, "notif_coords", true);
         boolean showTimer = Prefs.bool(this, "notif_timer", true);
         String title = "Standort aktiv";
         String coords = String.format(Locale.US, "%.5f, %.5f", e.lat, e.lng);
-        String text = (e.name != null && !e.name.isEmpty()) ? e.name : "Simulierter Standort";
+        String text = liveUpdate ? "Simulierter Standort"
+                : (e.name != null && !e.name.isEmpty()) ? e.name : "Simulierter Standort";
         if (showCoords) text += " · " + coords;
         if (e.route) {
             double left = Math.max(0, e.totalMeters - e.doneMeters);
@@ -115,10 +117,10 @@ public class SpoofService extends Service {
             b.setUsesChronometer(true);
             b.setWhen(e.startedAtMs > 0 ? e.startedAtMs : System.currentTimeMillis());
         }
-        if (Prefs.bool(this, "live_update", false)) {
+        if (liveUpdate) {
             Bundle extras = new Bundle();
             extras.putBoolean("android.requestPromotedOngoing", true);
-            extras.putCharSequence("android.shortCriticalText", e.route ? "Route" : "Standort");
+            extras.putCharSequence("android.shortCriticalText", "Spoofing");
             b.addExtras(extras);
         }
         b.addAction(new Notification.Action.Builder((Icon) null, "Stoppen", pStop).build());

@@ -523,7 +523,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 .onb-ok .tick{width:22px;height:22px;border-radius:50%;background:#30d158;color:#04240f;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex:none}
 .onb-note{font-size:13px;color:#7d8aa3;line-height:1.5;margin-top:14px}
 .onb-warn{display:flex;gap:10px;margin-top:16px;color:#aab6cb;font-size:13.5px;line-height:1.5}
-.onb-foot{padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.onb-foot{position:sticky;bottom:0;z-index:2;flex-shrink:0;background:#111113;padding:10px 20px calc(env(safe-area-inset-bottom,0px) + 16px)}
 .onb-cta{width:100%;height:56px;border-radius:100px;background:#4fd8f7;color:#04222c;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;border:0}
 .onb-cta:disabled{opacity:.32}
 .onb-icon{width:92px;height:92px;border-radius:26px;background:radial-gradient(circle at 30% 25%,#1c2740,#0e1422);border:1.5px solid rgba(90,208,245,.5);display:flex;align-items:center;justify-content:center;box-shadow:0 0 44px rgba(62,197,230,.32)}
@@ -1052,7 +1052,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 
 /* ================= settings ================= */
 const DEF_S={mock_network:true,jitter:true,interval_ms:1000,accuracy_m:5,
-  notif_coords:true,notif_timer:true,reminders:true,live_update:false,map_style:'sat',map_labels:true,map_key_tiles:true,
+  notif_coords:true,notif_timer:true,reminders:true,live_update:true,map_style:'sat',map_labels:true,map_key_tiles:true,
   fav_sort:'new',autostart:false,keep_alive:true,route_profile:'car',route_loop:false};
 let S=Object.assign({},DEF_S);
 try{Object.assign(S,JSON.parse(localStorage.getItem('sg_settings')||'{}'));}catch(e){}
@@ -2201,6 +2201,7 @@ function onbRefresh(){
 }
 function onbShow(i){
   onbStep=i;
+  const container=document.getElementById('onb');if(container)container.scrollTop=0;
   for(let k=1;k<=5;k++){const el=document.getElementById('onb_s'+k);if(el)el.classList.toggle('on',k===i);}
   const bars=document.getElementById('onb_bars');
   if(bars)Array.from(bars.children).forEach((b,k)=>b.classList.toggle('on',k<i));
@@ -2237,14 +2238,17 @@ function startTour(){
     ['routebtn','Route','Plane eine Strecke zwischen mehreren Orten.'],
     ['histbtn','Verlauf','Hier findest du zuletzt verwendete Orte.'],
     ['loc','Dein Standort','Zeige deinen aktuellen Gerätestandort auf der Karte.'],
-    ['favbtn','Favoriten','Öffne deine gespeicherten Orte.']
+    ['favbtn','Favoriten','Öffne deine gespeicherten Orte.'],
+    [null,'System-Live-Anzeige','Bei einem aktiven Spoof kann dein Handy oben Spoofing anzeigen. Du kannst die Beta in den Einstellungen ändern.']
   ];
   const overlay=document.getElementById('tour');
   const highlight=document.getElementById('tour-highlight');
   let step=0;
   function show(){
     const [id,title,description]=steps[step];
-    const target=document.getElementById(id);
+    const target=id && document.getElementById(id);
+    highlight.style.display=target?'block':'none';
+    if(target){
     const rect=target.getBoundingClientRect();
     const copy=target.cloneNode(true);
     copy.removeAttribute('id');
@@ -2260,6 +2264,7 @@ function startTour(){
     copy.querySelectorAll('svg').forEach(svg=>{svg.style.width='21px';svg.style.height='21px';});
     highlight.replaceChildren(copy);
     Object.assign(highlight.style,{left:(rect.left-5)+'px',top:(rect.top-5)+'px',width:(rect.width+10)+'px',height:(rect.height+10)+'px'});
+    }
     document.getElementById('tour-title').textContent=title;
     document.getElementById('tour-text').textContent=description;
     document.getElementById('tour-next').textContent=step===steps.length-1?'Fertig':'Weiter';
@@ -2275,7 +2280,7 @@ function startTour(){
   if(typeof NAT!=='undefined'&&NAT&&NAT.onb===1)seen=true;
   if(seen)return;
   const el=document.getElementById('onb');if(!el)return;
-  setTimeout(()=>{if(!spoofing&&!routeRun&&!spoofBusy){el.classList.add('show');onbShow(1);}},1500);
+  setTimeout(()=>{if(!spoofing&&!routeRun&&!spoofBusy&&!el.classList.contains('show')){onbShow(1);el.classList.add('show');}},1500);
   const N=window.Native||{};
   const bl=document.getElementById('onb_allow_loc');if(bl)bl.onclick=()=>{
     onbLocationTried=true;

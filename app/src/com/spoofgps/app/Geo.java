@@ -75,7 +75,7 @@ public final class Geo {
             throttle();
             String s = http("https://geocode.maps.co/search?q=" + enc
                     + "&format=jsonv2&accept-language=de&api_key=" + Uri.encode(key));
-            if (okArray(s)) return s;
+            if (okArray(s) && !s.trim().equals("[]")) return s;
         }
         return http("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=de&q=" + enc);
     }
