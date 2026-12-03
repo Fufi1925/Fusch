@@ -1,6 +1,6 @@
 # Fusch
 
-**Dein Standort. Überall.** – Android-Standort-Tool von **Fufi/!L** (Aleks heißt Fusch).
+**Dein Standort. Überall.** – Android-Standort-Tool.
 
 ```
 Fusch/

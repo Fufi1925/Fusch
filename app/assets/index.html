@@ -29,21 +29,17 @@ button{border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .onb-btn .mono-icon{width:20px;height:20px}
 
 /* ================= splash ================= */
-#splash{position:fixed;inset:0;z-index:9000;background:#0b0f17;display:flex;flex-direction:column;
+#splash{position:fixed;inset:0;z-index:9000;background:#111113;display:flex;flex-direction:column;
   align-items:center;justify-content:center;transition:opacity .45s}
 #splash.out{opacity:0;pointer-events:none}
-.spico{width:94px;height:94px;border-radius:27px;background:radial-gradient(circle at 30% 25%,#1c2740,#0e1422);
-  border:1.5px solid rgba(90,208,245,.5);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 44px rgba(62,197,230,.32);animation:spbeat 1.6s ease-in-out infinite}
-.spico svg{width:48px;height:48px}
-@keyframes spbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.spname{margin-top:17px;font-size:19px;font-weight:800;letter-spacing:.02em}
-.spsub{margin-top:4px;font-size:11.5px;color:#6f7d99}
-.spbar{width:150px;height:5px;border-radius:100px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-top:20px;overflow:hidden}
-.spbar i{display:block;width:42%;height:100%;border-radius:4px;
-  background:linear-gradient(90deg,#5ad0f5,#30d158);animation:spslide 1.1s ease-in-out infinite}
-@keyframes spslide{0%{margin-left:-42%}100%{margin-left:100%}}
-.spfoot{margin-top:28px;font-size:10.5px;color:#4d5872}
+.spico{width:72px;height:72px;border-radius:22px;background:#1c1c1e;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;animation:spappear .6s ease both}
+.spico svg{width:36px;height:36px}
+.spname{margin-top:18px;font-size:21px;font-weight:700;letter-spacing:-.02em;animation:spappear .6s ease both}
+.spbar{width:88px;height:3px;border-radius:4px;background:rgba(255,255,255,.1);margin-top:24px;overflow:hidden}
+.spbar i{display:block;width:40%;height:100%;border-radius:4px;background:#aaa;animation:spslide 1.2s ease-in-out infinite}
+@keyframes spappear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spslide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.spico,.spname,.spbar i{animation:none}}
 
 /* ---------- top search ---------- */
 #top{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;
@@ -548,6 +544,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 /* Keep check/cross pictograms monochrome as well; status remains in text. */
 .onb-ok .tick{background:rgba(154,154,154,.16);border:1px solid #9a9a9a;color:#9a9a9a}
 .spores .big.ok,.spores .big.bad{color:#9a9a9a;text-shadow:none}
+/* Onboarding follows the neutral settings palette. */
+#onb{background:#111113}
+.onb-stepno,.onb-eyebrow{font-family:inherit;letter-spacing:.04em;color:#999}
+.onb-h1{font-size:29px;font-weight:700}
+.onb-sub,.onb-card p,.onb-bullet,.onb-warn,.onb-nrow div{color:#aaa}
+.onb-card,.onb-nlist,.onb-path{background:#1c1c1e;border-color:#303033;border-radius:16px}
+.onb-bars i{background:#303033}.onb-bars i.on{background:#dedede}
+.onb-cta{background:#e5e5e5;color:#171719;border-radius:14px}
+.onb-num{background:#353538;color:#eee}.onb-status.ok,.onb-status.amber,.onb-ok{color:#aaa}
+.onb-icon,.onb-circle .onb-icon{background:#222225;border:1px solid #38383b;box-shadow:none}
+.onb-circle{background:transparent;border:0}
+#tour{position:fixed;inset:0;z-index:9700;display:none;background:rgba(35,35,38,.68);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#tour.show{display:block}
+#tour-highlight{position:fixed;border:2px solid #eee;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.12);pointer-events:none;transition:all .2s}
+#tour-card{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 25px);background:#222225;border:1px solid #444;border-radius:18px;padding:20px;color:#eee;box-shadow:0 16px 40px #0008}
+#tour-card h2{font-size:19px;margin:0 0 8px}#tour-card p{color:#aaa;line-height:1.45;margin:0 0 18px}
+#tour-actions{display:flex;gap:10px}#tour-actions button{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700;background:#e5e5e5;color:#171719}#tour-actions button:first-child{background:#38383b;color:#eee}
 </style>
 </head>
 <body>
@@ -559,14 +572,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
   <div class="spico">
     <svg viewBox="0 0 24 24">
       <path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/>
-      <circle cx="17.4" cy="11.9" r="2" fill="#38BDF8"/>
-      <circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#38BDF8" stroke-opacity=".45" stroke-width="1.1"/>
+      <circle cx="17.4" cy="11.9" r="2" fill="#aaa"/>
+      <circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#aaa" stroke-opacity=".45" stroke-width="1.1"/>
     </svg>
   </div>
   <div class="spname">Fusch</div>
-  <div class="spsub">by Fufi/!L</div>
   <div class="spbar"><i></i></div>
-  <div class="spfoot">Aleks heißt Fusch</div>
 </div>
 
 <script>
@@ -590,11 +601,11 @@ setTimeout(function(){
   <div class="onb-body">
 
     <div class="onb-step on" id="onb_s1">
-      <div class="onb-icon"><svg viewBox="0 0 24 24"><path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/><circle cx="17.4" cy="11.9" r="2" fill="#38BDF8"/><circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#38BDF8" stroke-opacity=".45" stroke-width="1.1"/></svg></div>
+      <div class="onb-icon"><svg viewBox="0 0 24 24"><path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/><circle cx="17.4" cy="11.9" r="2" fill="#aaa"/><circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#aaa" stroke-opacity=".45" stroke-width="1.1"/></svg></div>
       <div class="onb-eyebrow">WILLKOMMEN</div>
       <div class="onb-h1">Standort setzen, ganz einfach.</div>
       <div class="onb-sub">Wähle einen Ort – und dieses Android-Handy scheint dort zu sein.</div>
-      <div class="onb-card"><h4><span style="color:#4fd8f7">Nie einen Computer. Nie.</span></h4>
+      <div class="onb-card"><h4><span>Alles auf deinem Handy</span></h4>
         <p>Fusch richtet alles auf diesem Handy ein und läuft komplett hierauf.</p></div>
       <div class="onb-bullet"><span class="ic"><span class="mono-icon" data-icon="clock" aria-hidden="true"></span></span><span>Das Setup dauert nur ein paar Minuten – und Fusch bringt dich danach zurück zum richtigen Ort.</span></div>
       <div class="onb-bullet"><span class="ic"><span class="mono-icon" data-icon="info" aria-hidden="true"></span></span><span>Android markiert gesetzte Standorte als simuliert, und Apps dürfen das prüfen. Spiele wie Pokémon GO, Tracker wie Life360 und viele Banking-Apps durchschauen das.</span></div>
@@ -651,7 +662,7 @@ setTimeout(function(){
     </div>
 
     <div class="onb-step" id="onb_s5">
-      <div class="onb-circle"><div class="onb-icon"><svg viewBox="0 0 24 24"><path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/><circle cx="17.4" cy="11.9" r="2" fill="#30d158"/><circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#30d158" stroke-opacity=".45" stroke-width="1.1"/></svg></div></div>
+      <div class="onb-circle"><div class="onb-icon"><svg viewBox="0 0 24 24"><path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/><circle cx="17.4" cy="11.9" r="2" fill="#aaa"/><circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#aaa" stroke-opacity=".45" stroke-width="1.1"/></svg></div></div>
       <div class="onb-eyebrow">SETUP ABGESCHLOSSEN</div>
       <div class="onb-h1">Fusch ist bereit.</div>
       <div class="onb-sub">Wähle einen Ort und tippe hier auf Spoof.</div>
@@ -665,6 +676,10 @@ setTimeout(function(){
   </div>
 </div>
 
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+  <div id="tour-highlight"></div>
+  <div id="tour-card"><h2 id="tour-title"></h2><p id="tour-text"></p><div id="tour-actions"><button id="tour-skip" type="button">Überspringen</button><button id="tour-next" type="button">Weiter</button></div></div>
+</div>
 <div id="top">
   <button id="gear" class="gbtn" title="Einstellungen">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -821,7 +836,7 @@ setTimeout(function(){
       <div class="rcore">
         <svg viewBox="0 0 24 24">
           <path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/>
-          <circle cx="17.4" cy="11.9" r="2" fill="#38BDF8"/>
+          <circle cx="17.4" cy="11.9" r="2" fill="#aaa"/>
         </svg>
       </div>
     </div>
@@ -1014,8 +1029,8 @@ setTimeout(function(){
     <div class="uico">
       <svg viewBox="0 0 24 24">
         <path fill="#EAF2FA" d="M7.1,3.4 h3.1 v17.2 h-3.1 Z M10.2,3.4 h6.2 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-6.2 Z M10.2,10.3 h4.3 a1.5,1.5 0 0 1 1.5,1.5 v0.8 a1.5,1.5 0 0 1 -1.5,1.5 h-4.3 Z"/>
-        <circle cx="17.4" cy="11.9" r="2" fill="#38BDF8"/>
-        <circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#38BDF8" stroke-opacity=".45" stroke-width="1.1"/>
+        <circle cx="17.4" cy="11.9" r="2" fill="#aaa"/>
+        <circle cx="17.4" cy="11.9" r="3.7" fill="none" stroke="#aaa" stroke-opacity=".45" stroke-width="1.1"/>
       </svg>
     </div>
     <div class="uapp">Fusch</div>
@@ -1027,7 +1042,7 @@ setTimeout(function(){
       <button class="mbtn g" id="u_later">Später</button>
       <button class="mbtn p" id="u_go">Jetzt holen</button>
     </div>
-    <div class="ufoot">von Fufi/!L · Aleks heißt Fusch</div>
+    <div class="ufoot">Fusch</div>
   </div>
 </div>
 
@@ -2215,6 +2230,32 @@ function onbDone(){
   if(typeof persistAll==='function'){try{persistAll();}catch(e){}}
   const el=document.getElementById('onb');if(el)el.classList.remove('show');
   if(typeof closeModal==='function')closeModal();
+  startTour();
+}
+function startTour(){
+  const steps=[
+    ['gear','Einstellungen','Passe Fusch und die Karte an.'],
+    ['spill','Suche','Suche nach einem Ort oder einer Adresse.'],
+    ['routebtn','Route','Plane eine Strecke zwischen mehreren Orten.'],
+    ['histbtn','Verlauf','Hier findest du zuletzt verwendete Orte.'],
+    ['loc','Dein Standort','Zeige deinen aktuellen Gerätestandort auf der Karte.'],
+    ['favbtn','Favoriten','Öffne deine gespeicherten Orte.']
+  ];
+  const overlay=document.getElementById('tour');
+  const highlight=document.getElementById('tour-highlight');
+  let step=0;
+  function show(){
+    const [id,title,description]=steps[step];
+    const rect=document.getElementById(id).getBoundingClientRect();
+    Object.assign(highlight.style,{left:(rect.left-5)+'px',top:(rect.top-5)+'px',width:(rect.width+10)+'px',height:(rect.height+10)+'px'});
+    document.getElementById('tour-title').textContent=title;
+    document.getElementById('tour-text').textContent=description;
+    document.getElementById('tour-next').textContent=step===steps.length-1?'Fertig':'Weiter';
+  }
+  function finish(){overlay.classList.remove('show');window.removeEventListener('resize',show);}
+  document.getElementById('tour-skip').onclick=finish;
+  document.getElementById('tour-next').onclick=()=>{if(++step===steps.length)finish();else show();};
+  overlay.classList.add('show');show();window.addEventListener('resize',show);
 }
 (function(){
   let seen=false;
