@@ -19,6 +19,7 @@ public class ReminderReceiver extends BroadcastReceiver {
     private static final long DAY = 24L * 60 * 60 * 1000;
 
     public static void schedule(Context context) {
+        if (!Prefs.bool(context, "reminders", true)) return;
         AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (alarms == null) return;
         Intent intent = new Intent(context, ReminderReceiver.class);
@@ -28,7 +29,18 @@ public class ReminderReceiver extends BroadcastReceiver {
         alarms.set(AlarmManager.RTC, System.currentTimeMillis() + delay, pending);
     }
 
+    public static void cancel(Context context) {
+        AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+        Intent intent = new Intent(context, ReminderReceiver.class);
+        PendingIntent pending = PendingIntent.getBroadcast(context, 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (alarms != null) alarms.cancel(pending);
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(2);
+    }
+
     @Override public void onReceive(Context context, Intent intent) {
+        if (!Prefs.bool(context, "reminders", true)) return;
         schedule(context);
         if (Prefs.bool(context, "active", false)) return;
         if (Build.VERSION.SDK_INT >= 33 && context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)

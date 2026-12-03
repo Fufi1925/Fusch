@@ -398,6 +398,13 @@ public class MainActivity extends Activity {
                 Prefs.put(c, "accuracy_m", o.optInt("accuracy_m", 5));
                 Prefs.put(c, "notif_coords", o.optBoolean("notif_coords", true));
                 Prefs.put(c, "notif_timer", o.optBoolean("notif_timer", true));
+                boolean reminders = o.optBoolean("reminders", true);
+                boolean previousReminders = Prefs.bool(c, "reminders", true);
+                Prefs.put(c, "reminders", reminders);
+                if (reminders != previousReminders) {
+                    if (reminders) ReminderReceiver.schedule(c);
+                    else ReminderReceiver.cancel(c);
+                }
                 Prefs.put(c, "map_key_tiles", o.optBoolean("map_key_tiles", true));
                 Prefs.put(c, "autostart", o.optBoolean("autostart", false));
                 Prefs.put(c, "keep_alive", o.optBoolean("keep_alive", true));

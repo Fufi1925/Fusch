@@ -875,6 +875,13 @@ setTimeout(function(){
     </div>
   </section>
 
+  <section class="settings-section" aria-labelledby="set-notifications-title">
+    <h3 class="settings-label" id="set-notifications-title">BENACHRICHTIGUNGEN</h3>
+    <div class="settings-card">
+      <div class="srow"><div class="st">Erinnerungen<div class="sd">Gelegentlich an Fusch erinnern</div></div><label class="sw"><input type="checkbox" data-k="reminders" aria-label="Erinnerungen"><span></span></label></div>
+    </div>
+  </section>
+
   <section class="settings-section" aria-labelledby="set-route-title">
     <h3 class="settings-label" id="set-route-title">ROUTE</h3>
     <div class="settings-card">
@@ -924,7 +931,7 @@ setTimeout(function(){
     <span class="help-copy"><strong>Einrichtungshilfe</strong><small>Mock-Standort auswählen</small></span>
     <span class="help-chevron" aria-hidden="true"></span>
   </button>
-  <div class="settings-footer" id="verline">Fusch 2.9 · Fufi/!L</div>
+  <div class="settings-footer" id="verline">Fusch</div>
 </div>
 
 <!-- ================= FAVORITES TAB ================= -->
@@ -1041,7 +1048,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 
 /* ================= settings ================= */
 const DEF_S={mock_network:true,jitter:true,interval_ms:1000,accuracy_m:5,
-  notif_coords:true,notif_timer:true,map_style:'sat',map_labels:true,map_key_tiles:true,
+  notif_coords:true,notif_timer:true,reminders:true,map_style:'sat',map_labels:true,map_key_tiles:true,
   fav_sort:'new',autostart:false,keep_alive:true,route_profile:'car',route_loop:false};
 let S=Object.assign({},DEF_S);
 try{Object.assign(S,JSON.parse(localStorage.getItem('sg_settings')||'{}'));}catch(e){}

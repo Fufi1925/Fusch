@@ -142,9 +142,9 @@ test('Einstellungen: kein Dynamic Island und nur echte, sortierte Fusch-Funktion
     const text = byId('settab').textContent;
     const sections = [...byId('settab').querySelectorAll('h3.settings-label')]
       .map(x => x.textContent.trim());
-    assert.deepEqual(sections,['SPOOFING', 'EINRICHTUNG', 'ROUTE', 'KARTE', 'GEO-API']);
+    assert.deepEqual(sections,['SPOOFING', 'EINRICHTUNG', 'BENACHRICHTIGUNGEN', 'ROUTE', 'KARTE', 'GEO-API']);
     for (const removed of ['Dynamic Island', 'Schwebende Kapsel', 'Weitere Einstellungen',
-      'DEIN FUSCH', 'FEINABSTIMMUNG', 'BENACHRICHTIGUNG', 'Diagnose'])
+      'DEIN FUSCH', 'FEINABSTIMMUNG', 'Diagnose'])
       assert.ok(!text.includes(removed), removed);
     assert.equal(byId('islandSwitch'), null);
     for (const id of ['devset', 'reqLoc', 'reqNotif', 'battSettings',
@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="25"/);
-  assert.match(manifest,/versionName="2.12"/);
+  assert.match(manifest,/versionCode="26"/);
+  assert.match(manifest,/versionName="2.13"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
@@ -404,5 +404,19 @@ test('Nach Standortfreigabe wird einmalig der echte Standort angefragt', () => {
     w.permsResult();
     w.permsResult();
     assert.equal(calls.filter(call=>call==='device-location').length,1);
+  } finally {dom.window.close();}
+});
+
+
+test('Erinnerungen lassen sich in den Einstellungen ausschalten und speichern', () => {
+  const {dom,w,byId}=app();
+  try {
+    const toggle=w.document.querySelector('[data-k="reminders"]');
+    assert.equal(toggle.checked,true);
+    toggle.checked=false;
+    toggle.dispatchEvent(new w.Event('change',{bubbles:true}));
+    assert.equal(w.__testSettings().reminders,false);
+    assert.equal(JSON.parse(w.localStorage.getItem('sg_settings')).reminders,false);
+    assert.equal(byId('verline').textContent,'Fusch');
   } finally {dom.window.close();}
 });
