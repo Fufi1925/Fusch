@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="24"/);
-  assert.match(manifest,/versionName="2.11"/);
+  assert.match(manifest,/versionCode="25"/);
+  assert.match(manifest,/versionName="2.12"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
@@ -391,5 +391,18 @@ test('Einrichtung wechselt nach Rückkehr automatisch und die Einführung zeigt 
     assert.equal(byId('tour-title').textContent,'Suche');
     byId('tour-skip').click();
     assert.equal(byId('tour').classList.contains('show'),false);
+  } finally {dom.window.close();}
+});
+
+
+test('Nach Standortfreigabe wird einmalig der echte Standort angefragt', () => {
+  const {dom,w,state,calls,byId}=app();
+  try {
+    w.onbShow(2);
+    byId('onb_allow_loc').click();
+    state.loc=true;
+    w.permsResult();
+    w.permsResult();
+    assert.equal(calls.filter(call=>call==='device-location').length,1);
   } finally {dom.window.close();}
 });
