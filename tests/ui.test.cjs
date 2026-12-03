@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="22"/);
-  assert.match(manifest,/versionName="2.9"/);
+  assert.match(manifest,/versionCode="23"/);
+  assert.match(manifest,/versionName="2.10"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
