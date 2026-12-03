@@ -557,8 +557,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
 .onb-circle{background:transparent;border:0}
 #tour{position:fixed;inset:0;z-index:9700;display:none;background:rgba(35,35,38,.68);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #tour.show{display:block}
-#tour-highlight{position:fixed;border:2px solid #eee;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.12);pointer-events:none;transition:all .2s}
-#tour-card{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 25px);background:#222225;border:1px solid #444;border-radius:18px;padding:20px;color:#eee;box-shadow:0 16px 40px #0008}
+#tour-highlight{position:fixed;z-index:1;border:2px solid #eee;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.12);pointer-events:none;transition:all .2s}
+#tour-card{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 25px);background:#222225;border:1px solid #444;border-radius:18px;padding:20px;color:#eee;box-shadow:0 16px 40px #0008}
 #tour-card h2{font-size:19px;margin:0 0 8px}#tour-card p{color:#aaa;line-height:1.45;margin:0 0 18px}
 #tour-actions{display:flex;gap:10px}#tour-actions button{flex:1;padding:13px;border:0;border-radius:12px;font-weight:700;background:#e5e5e5;color:#171719}#tour-actions button:first-child{background:#38383b;color:#eee}
 </style>
@@ -605,25 +605,22 @@ setTimeout(function(){
       <div class="onb-eyebrow">WILLKOMMEN</div>
       <div class="onb-h1">Standort setzen, ganz einfach.</div>
       <div class="onb-sub">Wähle einen Ort – und dieses Android-Handy scheint dort zu sein.</div>
-      <div class="onb-card"><h4><span>Alles auf deinem Handy</span></h4>
-        <p>Fusch richtet alles auf diesem Handy ein und läuft komplett hierauf.</p></div>
-      <div class="onb-bullet"><span class="ic"><span class="mono-icon" data-icon="clock" aria-hidden="true"></span></span><span>Das Setup dauert nur ein paar Minuten – und Fusch bringt dich danach zurück zum richtigen Ort.</span></div>
-      <div class="onb-bullet"><span class="ic"><span class="mono-icon" data-icon="info" aria-hidden="true"></span></span><span>Android markiert gesetzte Standorte als simuliert, und Apps dürfen das prüfen. Spiele wie Pokémon GO, Tracker wie Life360 und viele Banking-Apps durchschauen das.</span></div>
+      <div class="onb-card"><p>Wähle einen Ort auf der Karte. Android kennzeichnet simulierte Standorte.</p></div>
     </div>
 
     <div class="onb-step" id="onb_s2">
       <div class="onb-eyebrow">BERECHTIGUNGEN</div>
       <div class="onb-h1">Erst ein bisschen Kontext.</div>
-      <div class="onb-sub">Fusch fragt erst, wenn du auf eine Berechtigung tippst – so weißt du immer, warum Android fragt.</div>
+      <div class="onb-sub">Erlaube den Standort und optional Benachrichtigungen.</div>
       <div class="onb-card">
         <h4><span class="oi"><span class="mono-icon" data-icon="pin" aria-hidden="true"></span></span>Genauer Standort<span class="onb-status" id="onb_loc_stat" style="margin-left:auto">Noch nicht angefragt</span></h4>
-        <p>Fusch braucht den genauen Standort, um den gewählten Ort zu veröffentlichen. Deinen echten Standort zeigt die App nur auf deinem Gerät an.</p>
+        <p>Für die Standortfunktionen der App.</p>
         <button class="onb-btn" id="onb_allow_loc"><span class="mono-icon" data-icon="pin" aria-hidden="true"></span> Genauen Standort erlauben</button>
         <button class="onb-link" id="onb_app_settings">Schon abgelehnt? In Android-Einstellungen erlauben</button>
       </div>
       <div class="onb-card">
         <h4><span class="oi"><span class="mono-icon" data-icon="bell" aria-hidden="true"></span></span>Benachrichtigungen – Optional<span class="onb-status" id="onb_not_stat" style="margin-left:auto">Noch nicht angefragt</span></h4>
-        <p>Benachrichtigungen halten einen laufenden Spoof sichtbar und sagen dir Bescheid, wenn er stoppt. Du kannst auch ohne sie weitermachen.</p>
+        <p>Zeigt laufende Standorte und Routen an.</p>
         <button class="onb-btn" id="onb_allow_not"><span class="mono-icon" data-icon="bell" aria-hidden="true"></span> Benachrichtigungen erlauben</button>
         <button class="onb-link" id="onb_not_skip">Jetzt nicht</button>
       </div>
@@ -632,7 +629,7 @@ setTimeout(function(){
     <div class="onb-step" id="onb_s3">
       <div class="onb-eyebrow">MOCK-STANDORT</div>
       <div class="onb-h1">Wähle einmal Fusch.</div>
-      <div class="onb-sub">Android verlangt, dass du auswählst, welche App Test-Standorte liefern darf. Wähle Fusch und komm zurück – das Setup prüft automatisch weiter.</div>
+      <div class="onb-sub">Wähle Fusch in den Entwickleroptionen als App für simulierte Standorte.</div>
       <div class="onb-path"><span>Einstellungen</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>System</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>Entwickleropt.</span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span>Mock-Standort-App</span></div>
       <div class="onb-nlist">
         <div class="onb-nrow"><span class="onb-num">1</span><div>Öffne die <b>Entwickleroptionen</b> in den Einstellungen.</div></div>
@@ -643,7 +640,7 @@ setTimeout(function(){
       <div class="onb-card">
         <h4>Entwickleroptionen nicht sichtbar?</h4>
         <p>Öffne Einstellungen › Telefoninfo, tippe <b>7-mal auf „Buildnummer“</b>. Gib deine Displaysperre ein, wenn Android fragt, und kehre zu System › Entwickleroptionen zurück.</p>
-        <div class="onb-note">Immer noch nicht? Xiaomi/MIUI und Huawei verstecken oder benennen die Auswahl manchmal um. Suche in den Einstellungen nach „Mock-Standort“ und lasse die Entwickleroptionen aktiviert.</div>
+
         <button class="onb-btn" id="onb_dev"><span class="mono-icon" data-icon="settings" aria-hidden="true"></span> Entwickleroptionen öffnen</button>
       </div>
     </div>
@@ -651,10 +648,10 @@ setTimeout(function(){
     <div class="onb-step" id="onb_s4">
       <div class="onb-eyebrow">HINTERGRUND – OPTIONAL</div>
       <div class="onb-h1">Spoof am Laufen halten.</div>
-      <div class="onb-sub">Akku-Optimierung kann Fuschs Vordergrund-Dienst stoppen, sobald der Bildschirm aus ist. Eine Ausnahme macht längere Sitzungen zuverlässiger.</div>
+      <div class="onb-sub">Eine Akku-Ausnahme hilft bei längeren Sitzungen.</div>
       <div class="onb-card">
         <h4><span class="oi"><span class="mono-icon" data-icon="battery" aria-hidden="true"></span></span>Akku-Optimierung<span class="onb-status amber" id="onb_batt_stat" style="margin-left:auto">Android kann Fusch stoppen</span></h4>
-        <p>Das ändert nichts an deiner Standort-Berechtigung – du kannst es später jederzeit in den Einstellungen zurücksetzen.</p>
+        <p>Du kannst die Ausnahme später ändern.</p>
         <button class="onb-btn" id="onb_allow_batt"><span class="mono-icon" data-icon="battery" aria-hidden="true"></span> Hintergrund-Aktivität erlauben</button>
         <button class="onb-link" id="onb_batt_skip">Jetzt nicht</button>
       </div>
@@ -1409,6 +1406,7 @@ $('#spoofbtn').onclick=()=>{
   startSpoofFlow('spoof');
 };
 function startSpoofFlow(mode){
+  if(spoofBusy||spoofing||routeRun)return;
   spoofBusy=true;lastSpoofErr=null;window._spoofResult=undefined;flowMode=mode;
   const steps=mode==='route'?SPO_STEPS_ROUTE:SPO_STEPS_SPOOF;
   const card=$('#spocard');
@@ -2180,7 +2178,7 @@ function maybeAskBg(){
 setTimeout(maybeAskBg,1800);
 
 /* ================= onboarding (v2.5) ================= */
-let onbStep=1,onbLocationTried=false,onbSkippedNot=false,onbSkippedBatt=false;
+let onbStep=1,onbLocationTried=false,onbSkippedNot=false,onbSkippedBatt=false,onbMockRequested=false,onbBattRequested=false;
 function onbRefresh(){
   const N=window.Native||{};
   const st=(el,ok,okT,noT,skipped=false)=>{const e=typeof el==='string'?document.getElementById(el):el;if(!e)return;
@@ -2200,6 +2198,9 @@ function onbRefresh(){
   let batt=false;try{batt=!!N.battOpt();}catch(e){}
   st('onb_batt_stat',batt,'Ausnahme erlaubt',onbSkippedBatt?'Übersprungen':'Android kann Fusch stoppen',onbSkippedBatt);
   const bb=document.getElementById('onb_allow_batt');if(bb)bb.style.display=batt?'none':'flex';
+  const visible=document.getElementById('onb').classList.contains('show');
+  if(visible && onbStep===3 && mock && onbMockRequested){onbMockRequested=false;onbGoto(4);}
+  else if(visible && onbStep===4 && batt && onbBattRequested){onbBattRequested=false;onbGoto(5);}
 }
 function onbShow(i){
   onbStep=i;
@@ -2246,7 +2247,21 @@ function startTour(){
   let step=0;
   function show(){
     const [id,title,description]=steps[step];
-    const rect=document.getElementById(id).getBoundingClientRect();
+    const target=document.getElementById(id);
+    const rect=target.getBoundingClientRect();
+    const copy=target.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach(element=>element.removeAttribute('id'));
+    const originals=[target,...target.querySelectorAll('*')];
+    const copies=[copy,...copy.querySelectorAll('*')];
+    originals.forEach((element,index)=>{
+      const styles=getComputedStyle(element);
+      for(const property of ['display','align-items','justify-content','gap','background','border','border-radius','color','fill','stroke','stroke-width','font-size','font-weight','padding'])
+        copies[index].style.setProperty(property,styles.getPropertyValue(property));
+    });
+    copy.style.width='100%';copy.style.height='100%';copy.style.margin='0';copy.style.pointerEvents='none';
+    copy.querySelectorAll('svg').forEach(svg=>{svg.style.width='21px';svg.style.height='21px';});
+    highlight.replaceChildren(copy);
     Object.assign(highlight.style,{left:(rect.left-5)+'px',top:(rect.top-5)+'px',width:(rect.width+10)+'px',height:(rect.height+10)+'px'});
     document.getElementById('tour-title').textContent=title;
     document.getElementById('tour-text').textContent=description;
@@ -2273,9 +2288,9 @@ function startTour(){
   const bn=document.getElementById('onb_allow_not');if(bn)bn.onclick=()=>{try{N.requestNotificationPermission();}catch(e){}};
   const as=document.getElementById('onb_app_settings');if(as)as.onclick=()=>{try{N.openAppSettings();}catch(e){}};
   const ns=document.getElementById('onb_not_skip');if(ns)ns.onclick=()=>{onbSkippedNot=true;onbRefresh();};
-  const ob=document.getElementById('onb_allow_batt');if(ob)ob.onclick=()=>{try{N.requestBattOpt();}catch(e){}};
+  const ob=document.getElementById('onb_allow_batt');if(ob)ob.onclick=()=>{onbBattRequested=true;try{N.requestBattOpt();}catch(e){}};
   const bs=document.getElementById('onb_batt_skip');if(bs)bs.onclick=()=>{onbSkippedBatt=true;onbRefresh();};
-  const dv=document.getElementById('onb_dev');if(dv)dv.onclick=()=>{try{N.openDevSettings();}catch(e){}};
+  const dv=document.getElementById('onb_dev');if(dv)dv.onclick=()=>{onbMockRequested=true;try{N.openDevSettings();}catch(e){}};
   const od=document.getElementById('onb_cta');
   if(od)od.onclick=()=>{
     if(onbStep===3){try{if(!N.mockAllowed||!N.mockAllowed())return;}catch(e){}}

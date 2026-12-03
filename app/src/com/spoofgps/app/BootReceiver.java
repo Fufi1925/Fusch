@@ -16,6 +16,7 @@ public class BootReceiver extends BroadcastReceiver {
             if (a == null) return;
             if (!Intent.ACTION_BOOT_COMPLETED.equals(a)
                     && !"android.intent.action.QUICKBOOT_POWERON".equals(a)) return;
+            ReminderReceiver.schedule(context);
             if (!Prefs.bool(context, "autostart", false)) return;
             if (!Prefs.bool(context, "active", false)) return;
             String err = SpoofEngine.get().restore(context);

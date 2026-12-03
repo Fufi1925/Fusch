@@ -73,9 +73,10 @@ public class SpoofService extends Service {
         SpoofEngine.StatusState e = SpoofEngine.get().statusState();
         boolean showCoords = Prefs.bool(this, "notif_coords", true);
         boolean showTimer = Prefs.bool(this, "notif_timer", true);
-        String title = (e.name != null && !e.name.isEmpty()) ? e.name : "Spoofing aktiv";
+        String title = "Standort aktiv";
         String coords = String.format(Locale.US, "%.5f, %.5f", e.lat, e.lng);
-        String text = showCoords ? coords : "Alle Standort-Apps erhalten diesen Standort";
+        String text = (e.name != null && !e.name.isEmpty()) ? e.name : "Simulierter Standort";
+        if (showCoords) text += " · " + coords;
         if (e.route) {
             double left = Math.max(0, e.totalMeters - e.doneMeters);
             int percent = e.totalMeters > 1
@@ -101,13 +102,13 @@ public class SpoofService extends Service {
                 .setContentText(text)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
-                .setColor(0xFF0A84FF)
+                .setColor(0xFF9A9A9A)
                 .setCategory(Notification.CATEGORY_NAVIGATION)
                 .setContentIntent(pOpen);
         if (showCoords || e.route) {
             b.setStyle(new Notification.BigTextStyle()
                     .bigText((showCoords ? coords + "\n" : "")
-                            + (e.route ? text : "Alle Apps, die den Standort abfragen, erhalten diese Position.")));
+                            + (e.route ? text : text)));
         }
         if (showTimer) {
             b.setUsesChronometer(true);

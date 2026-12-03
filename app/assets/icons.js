@@ -2,12 +2,12 @@
 (function () {
   'use strict';
   const shapes = Object.freeze({
-    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.5l2.5 1.5"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
     pin: '<path d="M12 22s7-7.8 7-13a7 7 0 0 0-14 0c0 5.2 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/>',
     bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 9h18c0-1-3-2-3-9ZM10 21h4"/>',
     settings: '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.4 3h-4.8l-.4 2.9a7 7 0 0 0-1.7 1l-2.4-1-2 3.5 2 1.6a7 7 0 0 0 0 2l-2 1.6 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.4 2.9h4.8l.4-2.9a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.6c.1-.3.1-.7.1-1Z"/>',
-    battery: '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M11 9l-2 4h3l-1 3"/>',
+    battery: '<rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 10v4M7 10v4M11 10v4M15 10v4"/>',
     warning: '<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 17h.01"/>',
     walk: '<circle cx="13" cy="4.5" r="1.7"/><path d="m11 9-2 4 3 2-1 6m1-6 4 6m-5-12 4 2 2-1m-6-1-3 2-2 3"/>',
     bike: '<circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m5 18 4-9 4 9H5m8 0 5-9 1 9m-11-9h4m-4-2h3"/>',
@@ -33,7 +33,7 @@
 
   function glyph(name) {
     return Object.prototype.hasOwnProperty.call(shapes, name)
-      ? '<svg class="mono-icon-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">' + shapes[name] + '</svg>'
+      ? '<svg class="mono-icon-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">' + shapes[name] + '</svg>'
       : '';
   }
   function html(name) {

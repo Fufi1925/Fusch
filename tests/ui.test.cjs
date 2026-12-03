@@ -112,7 +112,7 @@ test('App und Website rendern dekorative Symbole als monochrome SVGs statt Emoji
   const a = app();
   try {
     assert.equal(a.w.document.querySelectorAll('[data-icon]').length, 0);
-    assert.ok(a.w.document.querySelectorAll('.mono-icon-glyph').length >= 30);
+    assert.ok(a.w.document.querySelectorAll('.mono-icon-glyph').length >= 25);
     assert.equal(a.w.getComputedStyle(a.w.document.querySelector('.mono-icon')).color,
       'rgb(154, 154, 154)');
     assert.ok(a.w.FuschIcons.html('star').includes('<svg'));
@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="23"/);
-  assert.match(manifest,/versionName="2.10"/);
+  assert.match(manifest,/versionCode="24"/);
+  assert.match(manifest,/versionName="2.11"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
@@ -365,4 +365,31 @@ test('Laufender Spoof sperrt auch bereits geöffnete Verlauf- und Favoriten-Akti
     assert.equal(w.__testData().hist.length,1);
     assert.equal(writes.length,0);
   } finally { dom.window.close(); }
+});
+
+
+test('Einrichtung wechselt nach Rückkehr automatisch und die Einführung zeigt ein scharfes Element', () => {
+  const {dom,w,state,byId}=app();
+  try {
+    byId('onb').classList.add('show');
+    byId('onb_cta').click();
+    state.loc=true;
+    w.onSystemSettingsReturn();
+    byId('onb_cta').click();
+    byId('onb_dev').click();
+    state.mock=true;
+    w.onSystemSettingsReturn();
+    assert.equal(byId('onb_s4').classList.contains('on'),true);
+    byId('onb_allow_batt').click();
+    state.battery=true;
+    w.onSystemSettingsReturn();
+    assert.equal(byId('onb_s5').classList.contains('on'),true);
+    byId('onb_cta').click();
+    assert.equal(byId('tour').classList.contains('show'),true);
+    assert.ok(byId('tour-highlight').querySelector('button'));
+    byId('tour-next').click();
+    assert.equal(byId('tour-title').textContent,'Suche');
+    byId('tour-skip').click();
+    assert.equal(byId('tour').classList.contains('show'),false);
+  } finally {dom.window.close();}
 });

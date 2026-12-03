@@ -49,6 +49,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        ReminderReceiver.schedule(this);
         // 2.9 removes the 2.8 overlay entirely, including its saved opt-in.
         Prefs.remove(this, "dynamic_island");
         web = new WebView(this);
