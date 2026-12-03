@@ -398,6 +398,7 @@ public class MainActivity extends Activity {
                 Prefs.put(c, "accuracy_m", o.optInt("accuracy_m", 5));
                 Prefs.put(c, "notif_coords", o.optBoolean("notif_coords", true));
                 Prefs.put(c, "notif_timer", o.optBoolean("notif_timer", true));
+                Prefs.put(c, "live_update", o.optBoolean("live_update", false));
                 boolean reminders = o.optBoolean("reminders", true);
                 boolean previousReminders = Prefs.bool(c, "reminders", true);
                 Prefs.put(c, "reminders", reminders);

@@ -142,7 +142,7 @@ test('Einstellungen: kein Dynamic Island und nur echte, sortierte Fusch-Funktion
     const text = byId('settab').textContent;
     const sections = [...byId('settab').querySelectorAll('h3.settings-label')]
       .map(x => x.textContent.trim());
-    assert.deepEqual(sections,['SPOOFING', 'EINRICHTUNG', 'BENACHRICHTIGUNGEN', 'ROUTE', 'KARTE', 'GEO-API']);
+    assert.deepEqual(sections,['SPOOFING', 'EINRICHTUNG', 'BENACHRICHTIGUNGEN', 'ROUTE', 'KARTE', 'GEO-API', 'BETA']);
     for (const removed of ['Dynamic Island', 'Schwebende Kapsel', 'Weitere Einstellungen',
       'DEIN FUSCH', 'FEINABSTIMMUNG', 'Diagnose'])
       assert.ok(!text.includes(removed), removed);
@@ -176,8 +176,8 @@ test('Android: keine Overlay-Klasse, keine Overlay-Berechtigung, Service bleibt 
   const manifest=read('app/AndroidManifest.xml');
   const main=read('app/src/com/spoofgps/app/MainActivity.java');
   const service=read('app/src/com/spoofgps/app/SpoofService.java');
-  assert.match(manifest,/versionCode="26"/);
-  assert.match(manifest,/versionName="2.13"/);
+  assert.match(manifest,/versionCode="27"/);
+  assert.match(manifest,/versionName="2.14"/);
   assert.doesNotMatch(manifest,/SYSTEM_ALERT_WINDOW|BIND_ACCESSIBILITY_SERVICE/);
   assert.equal(fs.existsSync(path.join(root,'app/src/com/spoofgps/app/IslandOverlay.java')),false);
   assert.doesNotMatch(main+service,/IslandOverlay|openOverlaySettings|setDynamicIsland/);
@@ -418,5 +418,19 @@ test('Erinnerungen lassen sich in den Einstellungen ausschalten und speichern', 
     assert.equal(w.__testSettings().reminders,false);
     assert.equal(JSON.parse(w.localStorage.getItem('sg_settings')).reminders,false);
     assert.equal(byId('verline').textContent,'Fusch');
+  } finally {dom.window.close();}
+});
+
+
+test('Beta-Live-Anzeige ist abschaltbar und standardmäßig aus', () => {
+  const {dom,w}=app();
+  try {
+    const toggle=w.document.querySelector('[data-k="live_update"]');
+    assert.equal(toggle.checked,false);
+    toggle.checked=true;
+    toggle.dispatchEvent(new w.Event('change',{bubbles:true}));
+    assert.equal(w.__testSettings().live_update,true);
+    assert.match(read('app/src/com/spoofgps/app/SpoofService.java'),/android.requestPromotedOngoing/);
+    assert.match(read('app/AndroidManifest.xml'),/POST_PROMOTED_NOTIFICATIONS/);
   } finally {dom.window.close();}
 });

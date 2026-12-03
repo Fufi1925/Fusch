@@ -926,6 +926,10 @@ setTimeout(function(){
     </div>
   </section>
 
+  <section class="settings-section" aria-labelledby="set-beta-title">
+    <h3 class="settings-label" id="set-beta-title">BETA</h3>
+    <div class="settings-card"><div class="srow"><div class="st">System-Live-Anzeige<div class="sd">Zeigt laufende Standorte und Routen auf unterstützten Geräten oben an.</div></div><label class="sw"><input type="checkbox" data-k="live_update" aria-label="System-Live-Anzeige"><span></span></label></div></div>
+  </section>
   <button class="settings-help" id="settingsGuide" type="button">
     <span class="help-icon"><span class="mono-icon" data-icon="info" aria-hidden="true"></span></span>
     <span class="help-copy"><strong>Einrichtungshilfe</strong><small>Mock-Standort auswählen</small></span>
@@ -1048,7 +1052,7 @@ function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
 
 /* ================= settings ================= */
 const DEF_S={mock_network:true,jitter:true,interval_ms:1000,accuracy_m:5,
-  notif_coords:true,notif_timer:true,reminders:true,map_style:'sat',map_labels:true,map_key_tiles:true,
+  notif_coords:true,notif_timer:true,reminders:true,live_update:false,map_style:'sat',map_labels:true,map_key_tiles:true,
   fav_sort:'new',autostart:false,keep_alive:true,route_profile:'car',route_loop:false};
 let S=Object.assign({},DEF_S);
 try{Object.assign(S,JSON.parse(localStorage.getItem('sg_settings')||'{}'));}catch(e){}

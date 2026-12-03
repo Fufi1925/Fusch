@@ -8,6 +8,7 @@ import android.app.Service;
 import android.content.Intent;
 import android.graphics.drawable.Icon;
 import android.os.Handler;
+import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Looper;
 
@@ -113,6 +114,12 @@ public class SpoofService extends Service {
         if (showTimer) {
             b.setUsesChronometer(true);
             b.setWhen(e.startedAtMs > 0 ? e.startedAtMs : System.currentTimeMillis());
+        }
+        if (Prefs.bool(this, "live_update", false)) {
+            Bundle extras = new Bundle();
+            extras.putBoolean("android.requestPromotedOngoing", true);
+            extras.putCharSequence("android.shortCriticalText", e.route ? "Route" : "Standort");
+            b.addExtras(extras);
         }
         b.addAction(new Notification.Action.Builder((Icon) null, "Stoppen", pStop).build());
         return b.build();
