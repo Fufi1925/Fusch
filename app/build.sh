@@ -9,8 +9,8 @@ set -euo pipefail
 PROJ="$(cd "$(dirname "$0")" && pwd)"        # Fusch/app
 ROOT="$(dirname "$PROJ")"                    # Fusch/
 
-SDK=~/buildtools/sdk/android-14              # build-tools 34
-PLAT=~/buildtools/sdk/android-34/android.jar # platform android-34
+SDK=${FUSCH_ANDROID_SDK:-$HOME/buildtools/sdk}/android-14              # build-tools 34
+PLAT=${FUSCH_ANDROID_SDK:-$HOME/buildtools/sdk}/android-34/android.jar # platform android-34
 BUILD=$PROJ/build
 OUTDIR=$PROJ/apk
 DEV_BUILD=${FUSCH_DEV_BUILD:-0}
