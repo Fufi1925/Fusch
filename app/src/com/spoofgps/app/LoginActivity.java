@@ -6,10 +6,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Base64;
-import android.view.Gravity;
-import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
@@ -33,29 +30,13 @@ public class LoginActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setPadding(48, 48, 48, 48);
-        layout.setBackgroundColor(Color.rgb(11, 15, 23));
-        TextView title = new TextView(this);
-        title.setText("Willkommen bei Fusch");
-        title.setTextSize(27);
-        title.setTextColor(Color.WHITE);
-        title.setGravity(Gravity.CENTER);
-        layout.addView(title);
-        status = new TextView(this);
-        status.setText("Melde dich mit deiner Fufi ID an, um fortzufahren.");
-        status.setTextColor(Color.LTGRAY);
-        status.setTextSize(16);
-        status.setGravity(Gravity.CENTER);
-        status.setPadding(0, 20, 0, 35);
-        layout.addView(status);
-        button = new Button(this);
-        button.setText("Mit Fufi ID anmelden");
-        layout.addView(button, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        button.setOnClickListener(v -> begin());
-        setContentView(layout);
+        getWindow().setStatusBarColor(Color.BLACK);
+        getWindow().setNavigationBarColor(Color.BLACK);
+        setContentView(R.layout.fufi_login);
+        status = findViewById(R.id.login_status);
+        button = findViewById(R.id.fufi_sign_in);
+        button.setOnClickListener(v -> begin(false));
+        findViewById(R.id.fufi_sign_up).setOnClickListener(v -> begin(true));
         handle(getIntent());
     }
 
@@ -64,16 +45,18 @@ public class LoginActivity extends Activity {
         new SecureRandom().nextBytes(bytes);
         return Base64.encodeToString(bytes, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
     }
-    private void begin() {
+    private void begin(boolean signup) {
         try {
             String verifier = randomValue(), state = randomValue(), nonce = randomValue();
             String challenge = Base64.encodeToString(MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII)), Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
             getPreferences(MODE_PRIVATE).edit().putString("verifier", verifier).putString("state", state).putString("nonce", nonce).putLong("started", System.currentTimeMillis()).apply();
-            Uri uri = Uri.parse(ISSUER + "/authorize/").buildUpon()
+            Uri.Builder authorization = Uri.parse(ISSUER + "/authorize/").buildUpon()
                 .appendQueryParameter("client_id", CLIENT).appendQueryParameter("redirect_uri", REDIRECT)
                 .appendQueryParameter("response_type", "code").appendQueryParameter("scope", "openid profile")
                 .appendQueryParameter("state", state).appendQueryParameter("nonce", nonce)
-                .appendQueryParameter("code_challenge", challenge).appendQueryParameter("code_challenge_method", "S256").build();
+                .appendQueryParameter("code_challenge", challenge).appendQueryParameter("code_challenge_method", "S256");
+            if (signup) authorization.appendQueryParameter("prompt", "create");
+            Uri uri = authorization.build();
             startActivity(new Intent(Intent.ACTION_VIEW, uri));
             status.setText("Schließe die Anmeldung im Browser ab und tippe dort auf „Fusch öffnen“.");
         } catch (Exception e) { status.setText("Der Browser konnte nicht geöffnet werden. Bitte versuche es erneut."); }

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="32dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_stat_pin"
+            android:drawablePadding="8dp"
+            android:text="Fusch"
+            android:textColor="#FFFFFF"
+            android:textSize="21sp"
+            android:textStyle="bold"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Bei Fusch anmelden"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:accessibilityHeading="true"
+            android:textStyle="bold"/>
+        <TextView
+            android:id="@+id/login_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Melde dich mit deiner Fufi ID an, um Fusch zu nutzen."
+            android:textColor="#C5C5C5"
+            android:accessibilityLiveRegion="polite"
+            android:textSize="16sp"/>
+        <Button
+            android:id="@+id/fufi_sign_in"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:minHeight="54dp"
+            android:padding="12dp"
+            android:background="@drawable/fufi_login_button"
+            android:text="Mit Fufi ID anmelden"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textColor="#101010"
+            android:textSize="17sp"/>
+        <Button
+            android:id="@+id/fufi_sign_up"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="22dp"
+            android:minHeight="48dp"
+            android:text="Konto erstellen"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"/>
+    </LinearLayout>
+</ScrollView>
